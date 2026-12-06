@@ -51,7 +51,7 @@ export const defaultAppearance: Appearance = {
   winnerLine: "Congratulation",
   headingFont: "classic",
   bodyFont: "modern",
-  motionMode: "system",
+  motionMode: "on",
   headingSize: 100,
   supportSize: 100,
   digitSize: 100,
@@ -79,7 +79,8 @@ export const stageFonts: Record<StageFont, string> = {
   lora: "Lora, Georgia, serif",
 };
 
-const appearanceKey = "kpmg-lottery-appearance-v1";
+const appearanceKey = "kpmg-lottery-appearance-v2";
+const previousAppearanceKey = "kpmg-lottery-appearance-v1";
 const textLimits: Record<keyof Pick<Appearance, "brandLine" | "kicker" | "headline" | "year" | "footerLine" | "winnerLine">, number> = {
   brandLine: 60,
   kicker: 90,
@@ -91,7 +92,8 @@ const textLimits: Record<keyof Pick<Appearance, "brandLine" | "kicker" | "headli
 
 export function loadAppearance(): Appearance {
   try {
-    const stored = localStorage.getItem(appearanceKey);
+    const current = localStorage.getItem(appearanceKey);
+    const stored = current ?? localStorage.getItem(previousAppearanceKey);
     if (!stored) return { ...defaultAppearance };
     const data: unknown = JSON.parse(stored);
     if (!data || typeof data !== "object") return { ...defaultAppearance };
@@ -107,7 +109,7 @@ export function loadAppearance(): Appearance {
       const font = record[key];
       if (fontOptions.some((option) => option.value === font)) result[key] = font as StageFont;
     }
-    if (record.motionMode === "system" || record.motionMode === "on" || record.motionMode === "off") {
+    if (record.motionMode === "on" || record.motionMode === "off" || (current && record.motionMode === "system")) {
       result.motionMode = record.motionMode;
     }
     for (const [key, min, max] of [
