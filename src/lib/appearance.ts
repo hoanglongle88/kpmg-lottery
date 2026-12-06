@@ -151,7 +151,7 @@ export function saveAppearance(appearance: Appearance) {
   localStorage.setItem(appearanceKey, JSON.stringify(appearance));
 }
 
-type StoredBackground = { blob: Blob; name: string };
+export type StoredBackground = { blob: Blob; name: string };
 const databaseName = "kpmg-lottery-stage-assets";
 const storeName = "images";
 const backgroundKey = "stage-background";

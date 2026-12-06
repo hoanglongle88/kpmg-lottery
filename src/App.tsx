@@ -37,6 +37,7 @@ import {
   saveBackground,
   stageFonts,
 } from "./lib/appearance";
+import { type ImportedAppearance, createAppearanceBundle, readAppearanceBundle } from "./lib/appearanceBundle";
 
 type Entrant = { id: string; ticket: string; sourceRow: number };
 type Winner = Entrant & { wonAt: string };
@@ -244,6 +245,7 @@ function App() {
   const inputRef = useRef<HTMLInputElement>(null);
   const musicInputRef = useRef<HTMLInputElement>(null);
   const backgroundInputRef = useRef<HTMLInputElement>(null);
+  const appearanceInputRef = useRef<HTMLInputElement>(null);
   const panelScrollRef = useRef<HTMLDivElement>(null);
   const backgroundVersionRef = useRef(0);
   const audioRef = useRef<HTMLAudioElement>(null);
@@ -290,6 +292,10 @@ function App() {
   const [backgroundBusy, setBackgroundBusy] = useState(false);
   const [appearanceStorageError, setAppearanceStorageError] = useState("");
   const [backgroundError, setBackgroundError] = useState("");
+  const [bundleBusy, setBundleBusy] = useState(false);
+  const [bundleError, setBundleError] = useState("");
+  const [bundleNotice, setBundleNotice] = useState("");
+  const [bundlePreview, setBundlePreview] = useState<(ImportedAppearance & { fileName: string; imageUrl: string | null }) | null>(null);
   const [drawError, setDrawError] = useState("");
   const [auditSessions, setAuditSessions] =
     useState<AuditSession[]>(loadAuditSessions);
@@ -359,6 +365,10 @@ function App() {
   useEffect(() => () => {
     if (backgroundUrl) URL.revokeObjectURL(backgroundUrl);
   }, [backgroundUrl]);
+
+  useEffect(() => () => {
+    if (bundlePreview?.imageUrl) URL.revokeObjectURL(bundlePreview.imageUrl);
+  }, [bundlePreview]);
 
   useEffect(() => {
     try {
@@ -558,6 +568,70 @@ function App() {
   const resetAppearance = async () => {
     setAppearance({ ...defaultAppearance });
     await resetAppearanceBackground();
+  };
+
+  const exportAppearance = async () => {
+    if (bundleBusy || backgroundBusy) return;
+    setBundleBusy(true);
+    setBundleError("");
+    setBundleNotice("");
+    try {
+      const background = await loadBackground();
+      const bundle = await createAppearanceBundle(appearance, background);
+      const url = URL.createObjectURL(bundle);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `kpmg-giao-dien-${new Date().toISOString().slice(0, 10)}.zip`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      setBundleNotice("Đã xuất giao diện. File ZIP không chứa nhạc nền hoặc danh sách vé.");
+    } catch {
+      setBundleError("Không thể xuất giao diện. Hãy thử lại.");
+    } finally {
+      setBundleBusy(false);
+    }
+  };
+
+  const importAppearanceBundle = async (file?: File) => {
+    if (!file || bundleBusy) return;
+    setBundleBusy(true);
+    setBundleError("");
+    setBundleNotice("");
+    setBundlePreview(null);
+    try {
+      const imported = await readAppearanceBundle(file);
+      setBundlePreview({
+        ...imported,
+        fileName: file.name,
+        imageUrl: imported.background ? URL.createObjectURL(imported.background.blob) : null,
+      });
+    } catch (error) {
+      setBundleError(error instanceof Error ? error.message : "Không thể đọc gói giao diện.");
+    } finally {
+      setBundleBusy(false);
+      if (appearanceInputRef.current) appearanceInputRef.current.value = "";
+    }
+  };
+
+  const applyAppearanceBundle = async () => {
+    if (!bundlePreview || bundleBusy || backgroundBusy || rolling) return;
+    setBundleBusy(true);
+    setBundleError("");
+    try {
+      await saveBackground(bundlePreview.background);
+      backgroundVersionRef.current += 1;
+      setBackgroundUrl(bundlePreview.background ? URL.createObjectURL(bundlePreview.background.blob) : null);
+      setBackgroundName(bundlePreview.background?.name ?? "");
+      setAppearance(bundlePreview.appearance);
+      setBundlePreview(null);
+      setBundleNotice("Đã áp dụng giao diện trên thiết bị này.");
+    } catch {
+      setBundleError("Không thể lưu giao diện trên thiết bị này. Hãy kiểm tra dung lượng trình duyệt.");
+    } finally {
+      setBundleBusy(false);
+    }
   };
 
   const readFile = useCallback(async (file?: File) => {
@@ -1156,6 +1230,49 @@ function App() {
                     </p>
 
                     <div className="panel-section-title">
+                      <h3>Chuyển giao giao diện</h3>
+                    </div>
+                    <div className="appearance-transfer">
+                      <p>Lưu giao diện thành file ZIP để dùng trên thiết bị khác. Gồm nội dung, font, màu, hiệu ứng và ảnh nền tùy chỉnh.</p>
+                      <input
+                        ref={appearanceInputRef}
+                        type="file"
+                        accept=".zip,application/zip"
+                        aria-label="Chọn file ZIP giao diện"
+                        onChange={(event) => void importAppearanceBundle(event.target.files?.[0])}
+                      />
+                      <div className="appearance-transfer-actions">
+                        <Button variant="secondary" disabled={bundleBusy || backgroundBusy} onClick={() => void exportAppearance()}>
+                          <Download size={15} /> Xuất giao diện
+                        </Button>
+                        <Button variant="secondary" disabled={bundleBusy || backgroundBusy || rolling} onClick={() => appearanceInputRef.current?.click()}>
+                          <Upload size={15} /> Nhập giao diện
+                        </Button>
+                      </div>
+                      <small>Không bao gồm nhạc nền, danh sách vé và lịch sử quay.</small>
+                      {bundleError && <p className="panel-music-error" role="alert">{bundleError}</p>}
+                      {bundleNotice && <p className="appearance-transfer-notice" role="status">{bundleNotice}</p>}
+                      {bundlePreview && (
+                        <div className="appearance-transfer-review" aria-label="Xem trước giao diện nhập">
+                          <div className="appearance-transfer-stage" style={{
+                            backgroundImage: bundlePreview.imageUrl ? `url(${bundlePreview.imageUrl})` : undefined,
+                            color: bundlePreview.appearance.titleColor,
+                            fontFamily: stageFonts[bundlePreview.appearance.headingFont],
+                          }}>
+                            <span style={{ color: bundlePreview.appearance.secondaryColor }}>{bundlePreview.appearance.kicker}</span>
+                            <strong>{bundlePreview.appearance.headline} <em style={{ color: bundlePreview.appearance.accentColor }}>{bundlePreview.appearance.year}</em></strong>
+                          </div>
+                          <strong className="appearance-transfer-name">{bundlePreview.fileName}</strong>
+                          <small>{bundlePreview.background ? `Ảnh nền: ${bundlePreview.background.name}` : "Ảnh nền mặc định"} · Hiệu ứng: {bundlePreview.appearance.motionMode === "on" ? "luôn bật" : bundlePreview.appearance.motionMode === "off" ? "tắt" : "theo thiết bị"}</small>
+                          <div className="appearance-transfer-actions">
+                            <Button disabled={bundleBusy || rolling} onClick={() => void applyAppearanceBundle()}><Check size={15} /> Áp dụng giao diện</Button>
+                            <button type="button" className="appearance-text-button" disabled={bundleBusy} onClick={() => setBundlePreview(null)}>Hủy</button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="panel-section-title appearance-section-title">
                       <h3>Hiển thị sân khấu</h3>
                     </div>
                     <div className="panel-system-card">
