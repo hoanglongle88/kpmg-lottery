@@ -1,0 +1,39 @@
+# KPMG YEP Lucky Draw
+
+Ứng dụng React + TypeScript để MC quay số từ danh sách Excel. File được đọc trực tiếp trong trình duyệt.
+
+## Chạy ứng dụng
+
+```bash
+npm install
+npm run dev
+```
+
+## Cấu trúc file Excel
+
+Trang tính đầu tiên chỉ cần hai cột `STT` và `Số vé`. STT phải có giá trị và không trùng; số vé gồm đúng 4 chữ số. Nếu Excel lưu số 42 dưới dạng số, ứng dụng hiểu là `0042`. File có STT hoặc số vé trùng, hay dòng không hợp lệ, sẽ bị từ chối để MC sửa trước khi quay.
+
+Chọn một file `.xlsx`, `.xls` hoặc `.csv`. Nút **Tải file mẫu** tạo một bảng trống có sẵn tiêu đề cột. Danh sách và kết quả phiên quay được lưu trên chính trình duyệt của MC để có thể tiếp tục sau khi tải lại trang; dữ liệu không được gửi lên máy chủ.
+
+Mỗi lượt chọn ngẫu nhiên một vé chưa trúng trong danh sách đã nạp. Bốn ô dừng lần lượt theo số vé đó; khi trúng, số chuyển sang vàng và phóng to thu nhỏ, màn hình chỉ hiện “Congratulation”. Vé đã trúng không được chọn lại cho đến khi đặt lại lượt quay hoặc nạp danh sách mới.
+
+Việc chọn vé dùng `crypto.getRandomValues()` và cách chọn chỉ số tránh lệch xác suất. Ứng dụng tính SHA-256 của file import, ghi lại danh sách vé hợp lệ, từng kết quả, thao tác đặt lại và xóa phiên. Mục **Lịch sử** có nút tải nhật ký JSON. Nhật ký được lưu trong bộ nhớ trình duyệt (`localStorage`) cho đến khi MC xóa trong mục **Hệ thống**; nó chứa STT và số vé. Nhật ký giúp đối chiếu nhưng không phải bằng chứng chống sửa đổi độc lập.
+
+```bash
+npm run build
+npm run preview
+```
+
+## Trình chiếu trên sân khấu
+
+Bấm **Điều khiển** ở góc phải để nạp danh sách và xem lịch sử. Đóng bảng để chỉ hiển thị phần quay số cho khán giả. Nút bật hoặc tắt toàn màn hình nằm trong mục **Hệ thống**. Nền `public/desert-stage.png` được tạo từ ảnh tham chiếu sa mạc do người dùng cung cấp bằng công cụ imagegen; logo `public/kpmg-logo.svg` là tài sản SVG KPMG từ Wikimedia Commons.
+
+## Nhạc nền
+
+Trong bảng điều khiển MC, mục **Nhạc nền** cho phép chọn file âm thanh từ thiết bị, phát hoặc tạm dừng, điều chỉnh âm lượng và đổi hoặc gỡ bài. Nhạc phát lặp và tiếp tục khi đóng bảng điều khiển. MC cần bấm **Phát nhạc** sau khi chọn file; trình duyệt không tự phát âm thanh trước thao tác của người dùng. File nhạc chỉ được đọc trong phiên trình duyệt hiện tại.
+
+## Các mục trong bảng điều khiển MC
+
+- **Quay số:** nạp Excel, tải file mẫu và xem số vé đã nạp/còn lại.
+- **Lịch sử:** xem số vé trúng và đặt lại lịch sử quay.
+- **Hệ thống:** bật toàn màn hình, quản lý nhạc nền và xóa dữ liệu phiên quay.

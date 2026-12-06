@@ -1,0 +1,994 @@
+{
+ "start": "2026-12-05T08:40:45.237Z",
+ "round": 1,
+ "idle": 0,
+ "errors": 0,
+ "status": "fail",
+ "history": [
+  {
+   "at": "2026-12-05T08:42:02.129Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 25,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "dist/index.html",
+  "url": null,
+  "root": "dist",
+  "kind": "software",
+  "category": "quay số may mắn",
+  "primary": "Bắt đầu quay số",
+  "rounds": 3,
+  "start": "2026-12-05T08:40:45.237Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "2964af604f84dae2:da39a3ee",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "2964af604f84dae2",
+ "page": "dist/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "hero-fill",
+    "where": "main#main > header.stage-header \"Year-End Party 2026 Điều khiển\"",
+    "msg": "the next section shows on the first screen: it starts at 40px on a 900px screen (the hero ends at 900px)",
+    "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-fill"
+    ],
+    "wheres": [
+     "main#main > header.stage-header \"Year-End Party 2026 Điều khiển\""
+    ]
+   },
+   {
+    "check": "cta",
+    "where": "main#main > div.stage-background",
+    "msg": "the hero has no button (the nav's does not count)",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cta"
+    ],
+    "wheres": [
+     "main#main > div.stage-background"
+    ]
+   },
+   {
+    "check": "cta",
+    "where": "main#main > div.stage-bottom \"Wonder West · Year-End Party 2026 KPMG Đ\"",
+    "msg": "the last section before the footer ends with no button",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "cta"
+    ],
+    "wheres": [
+     "main#main > div.stage-bottom \"Wonder West · Year-End Party 2026 KPMG Đ\""
+    ]
+   },
+   {
+    "check": "copy-headline",
+    "where": "main#main > section.show-content > div.show-heading > h1 \"Lucky Draw 2026\"",
+    "msg": "\"Lucky Draw 2026\" does not name what is sold (quay so may man, quay, may, man, from flags); only the line under it does",
+    "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headline"
+    ],
+    "wheres": [
+     "main#main > section.show-content > div.show-heading > h1 \"Lucky Draw 2026\""
+    ]
+   },
+   {
+    "check": "stagger",
+    "where": "main#main > section.show-content > div.show-heading > h1 \"Lucky Draw 2026\"",
+    "msg": "the 2 lines of this heading start at 432, 937px: a headline broken across columns, read in a zigzag",
+    "fix": "start every row of the list on one left edge",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "stagger"
+    ],
+    "wheres": [
+     "main#main > section.show-content > div.show-heading > h1 \"Lucky Draw 2026\""
+    ]
+   },
+   {
+    "check": "centre-axis",
+    "where": "section.show-content > div.result-space > div.show-prompt > span.prompt-star:nth-of-type(1) \"✦\"",
+    "msg": "centred text 162px left of the middle of its page (558px against 720px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "centre-axis"
+    ],
+    "wheres": [
+     "section.show-content > div.result-space > div.show-prompt > span.prompt-star:nth-of-type(1) \"✦\""
+    ]
+   },
+   {
+    "check": "centre-axis",
+    "where": "section.show-content > div.result-space > div.show-prompt > span.prompt-star:nth-of-type(2) \"✦\"",
+    "msg": "centred text 162px right of the middle of its page (882px against 720px)",
+    "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "centre-axis"
+    ],
+    "wheres": [
+     "section.show-content > div.result-space > div.show-prompt > span.prompt-star:nth-of-type(2) \"✦\""
+    ]
+   },
+   {
+    "check": "motion-layer",
+    "where": "html[data-motion]",
+    "msg": "the page marks <html data-motion> but motion.css is not loaded: buttons, links, cards and photos answer nothing on hover",
+    "fix": "link assets/motion/motion.css after cards.css and keep data-motion on <html> (both, or neither)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "motion-layer"
+    ],
+    "wheres": [
+     "html[data-motion]"
+    ]
+   },
+   {
+    "check": "run-on",
+    "where": "main#main > section.show-content > div.show-heading:nth-of-type(1) > h1 \"Lucky Draw 2026\"",
+    "msg": "\"Lucky Draw | 2026\": the heading runs its first sentence into the grey second one with no stop",
+    "fix": "end the heading's first sentence with a full stop before its grey second one (\"Rooms and prices. Breakfast included.\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "run-on"
+    ],
+    "wheres": [
+     "main#main > section.show-content > div.show-heading:nth-of-type(1) > h1 \"Lucky Draw 2026\""
+    ]
+   },
+   {
+    "check": "moment-none",
+    "where": "(the page)",
+    "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+    "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "moment-none"
+    ],
+    "wheres": [
+     "(the page)"
+    ]
+   },
+   {
+    "check": "hero-screen",
+    "where": "main#main > header.stage-header \"Year-End Party 2026Điều khiển\"",
+    "msg": "900px of the next section shows on the first screen (from 0px on a 900px screen): nothing below the hero shows at load (SR-1)",
+    "fix": "end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-screen"
+    ],
+    "wheres": [
+     "main#main > header.stage-header \"Year-End Party 2026Điều khiển\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "main#main > div.stage-bottom \"Wonder West · Year-End Party 2026KPMG Đà\"",
+    "msg": "the section is 51px tall (0.1 screens), 849px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+    "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-height"
+    ],
+    "wheres": [
+     "main#main > div.stage-bottom \"Wonder West · Year-End Party 2026KPMG Đà\"",
+     "main#main > header.stage-header \"Year-End Party 2026Điều khiển\"",
+     "main#main > section.show-content \"KPMG Đà Nẵng · Wonder WestLucky Draw 202\""
+    ]
+   },
+   {
+    "check": "section-air",
+    "where": "main#main > div.stage-bottom \"Wonder West · Year-End Party 2026KPMG Đà\"",
+    "msg": "the content fills 35% of the section's height (18 of 51px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-air"
+    ],
+    "wheres": [
+     "main#main > div.stage-bottom \"Wonder West · Year-End Party 2026KPMG Đà\""
+    ]
+   },
+   {
+    "check": "one-section",
+    "where": "main#main > section.show-content > div.show-heading > h1 \"Lucky Draw 2026\"",
+    "msg": "the screen at scroll 0px (stride 0) shows 709px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+    "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "one-section"
+    ],
+    "wheres": [
+     "main#main > section.show-content > div.show-heading > h1 \"Lucky Draw 2026\"",
+     "main#main > div.stage-background",
+     "main#main > header.stage-header \"Year-End Party 2026Điều khiển\"",
+     "main#main > div.stage-bottom \"Wonder West · Year-End Party 2026KPMG Đà\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main > section.show-content \"KPMG Đà Nẵng · Wonder WestLucky Draw 202\"",
+    "msg": "the content of section 3 runs 305px from the left and 305px from the right (read from its outermost blocks: no .wrap): the page's container starts at 58px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main > section.show-content \"KPMG Đà Nẵng · Wonder WestLucky Draw 202\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main > header.stage-header \"Year-End Party 2026Điều khiển\"",
+    "msg": "the content of section 2 runs 58px from the left and 58px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 1 more like it: \"Wonder West · Year-End P\") (SR-6)",
+    "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main > header.stage-header \"Year-End Party 2026Điều khiển\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div#root \"Year-End Party 2026Điều khiểnKPMG Đà Nẵn\"",
+    "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div#root \"Year-End Party 2026Điều khiểnKPMG Đà Nẵn\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main > div.stage-background",
+    "msg": "the section needs exactly one in-flow child .wrap (it has 0 in-flow children, 0 .wrap) (and 3 more like it: \"Year-End Party 2026Điều \", \"KPMG Đà Nẵng · Wonder We\", \"Wonder West · Year-End P\") (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main > div.stage-background"
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main > section.show-content > div.show-heading > p.show-subtitle \"Quay số may mắn\"",
+    "msg": "1 text block starts on a left line at x 377, 320px from the container's left: text starts on the container's left, or on one split line (x 620, 732, 844) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main > section.show-content > div.show-heading > p.show-subtitle \"Quay số may mắn\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "section.show-content > div.result-space > div.show-prompt > span.prompt-star:nth-of-type(1) \"✦\"",
+    "msg": "1 text block starts on a left line at x 303, 245px from the container's left: text starts on the container's left, or on one split line (x 620, 732, 844) (and 3 more like it: x 289, x 184, \"Lucky Draw 2026\") (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "section.show-content > div.result-space > div.show-prompt > span.prompt-star:nth-of-type(1) \"✦\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main > section.show-content > div.show-heading > p.show-kicker \"KPMG Đà Nẵng · Wonder West\"",
+    "msg": "\"KPMG Đà Nẵng · Wonder West\" is set centred across 577px, over half the 830px container: text that wide is set left (SR-6)",
+    "fix": "set the text left (text-align: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main > section.show-content > div.show-heading > p.show-kicker \"KPMG Đà Nẵng · Wonder West\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "main#main > section.show-content > div.show-heading > h1 \"Lucky Draw 2026\"",
+    "msg": "\"Lucky Draw 2026\" is set centred across 577px, over half the 830px container: text that wide is set left (and 1 more like it: \"Quay số may mắn\") (SR-6)",
+    "fix": "set the text left (text-align: start)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "main#main > section.show-content > div.show-heading > h1 \"Lucky Draw 2026\""
+    ]
+   },
+   {
+    "check": "hero-fill",
+    "where": "main#main > header.stage-header \"Year-End Party 2026\"",
+    "msg": "the next section shows on the first screen: it starts at 17px on a 844px screen (the hero ends at 844px)",
+    "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "hero-fill"
+    ],
+    "wheres": [
+     "main#main > header.stage-header \"Year-End Party 2026\""
+    ]
+   },
+   {
+    "check": "contrast",
+    "where": "main#main > section.show-content > div.result-space > div.show-prompt \"✦ Nạp danh sách vé để bắt đầu ✦\"",
+    "msg": "body text over a picture reads at 3.2:1 at its worst tenth (needs 4.5:1)",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "contrast"
+    ],
+    "wheres": [
+     "main#main > section.show-content > div.result-space > div.show-prompt \"✦ Nạp danh sách vé để bắt đầu ✦\""
+    ]
+   },
+   {
+    "check": "container",
+    "where": "page",
+    "msg": "no .wrap",
+    "fix": "put the content in one .wrap",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "container"
+    ],
+    "wheres": [
+     "page"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "copy-buttons",
+    "where": "main#main > header.stage-header > div.stage-header-actions > button.header-action.header-action--controls \"Điều khiển\"",
+    "msg": "\"Điều khiển\" does not start with a verb (book, buy, try, start, get, see...) (and 1 more like it: \"Nạp danh sách vé\")",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Bắt đầu quay số\" does not read word for word the same in the nav or hero and the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "contrast",
+    "where": "main#main > section.show-content > div.result-space > div.show-prompt \"✦ Nạp danh sách vé để bắt đầu ✦\"",
+    "msg": "large text over a picture reads at 1.9:1 at its worst tenth (needs 3:1), on a busy ground (and 1 more like it: \"✦\")",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "stranded-action",
+    "where": "main#main > section.show-content > button.show-spin \"Nạp danh sách vé\"",
+    "msg": "stands 377px down from the nearest text of its block (\"Quay số may mắn\")",
+    "fix": "put the button under or beside the text it belongs to",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "main#main > header.stage-header > div.stage-header-actions:nth-of-type(2) > button.header-action:nth-of-type(1) \"Bật hoặc tắt toàn màn hình\"",
+    "msg": "the first Tab stop is \"Bật hoặc tắt toàn màn hình\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "main#main > header.stage-header \"Year-End Party 2026Điều khiển\"",
+    "msg": "the content fills 42.3% of the section's height (59 of 140px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "main#main > section.show-content / main#main > div.stage-bottom",
+    "msg": "65px of air between the content of these two sections: 128-480px (64-600px WARN) (every gap out of the band at 1440px, top to bottom: 87px after \"Year-End Party 2026Đ\", 65px after \"KPMG Đà Nẵng · Wonde\") (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "main#main > header.stage-header / main#main > section.show-content",
+    "msg": "87px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "main#main > header.stage-header > div.stage-header-actions > button.header-action:nth-of-type(1)",
+    "msg": "a 40x40px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "main#main > header.stage-header > div.stage-header-actions > button.header-action.header-action--controls \"Điều khiển\"",
+    "msg": "a 42x40px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "contrast",
+    "where": "section.show-content > div.result-space > div.show-prompt > span.prompt-star:nth-of-type(1) \"✦\"",
+    "msg": "large text over a picture reads at 2.4:1 at its worst tenth (needs 3:1) (and 1 more like it: \"✦\")",
+    "fix": "put the text on a calm part of the picture, or on a solid panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "busy-ground",
+    "where": "main#main > div.stage-bottom > span:nth-of-type(1) \"Wonder West · Year-End Party 2026\"",
+    "msg": "text over a detailed part of a picture (its ground changes by 1.6 L* from one pixel to the next under the words)",
+    "fix": "move the text to a calm part of the picture, or put it on a panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 58,
+   "layout": 13
+  }
+ },
+ "open": [
+  {
+   "check": "hero-fill",
+   "where": "main#main > header.stage-header \"Year-End Party 2026 Điều khiển\"",
+   "msg": "the next section shows on the first screen: it starts at 40px on a 900px screen (the hero ends at 900px)",
+   "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-fill"
+   ],
+   "wheres": [
+    "main#main > header.stage-header \"Year-End Party 2026 Điều khiển\""
+   ]
+  },
+  {
+   "check": "cta",
+   "where": "main#main > div.stage-background",
+   "msg": "the hero has no button (the nav's does not count)",
+   "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cta"
+   ],
+   "wheres": [
+    "main#main > div.stage-background"
+   ]
+  },
+  {
+   "check": "cta",
+   "where": "main#main > div.stage-bottom \"Wonder West · Year-End Party 2026 KPMG Đ\"",
+   "msg": "the last section before the footer ends with no button",
+   "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "cta"
+   ],
+   "wheres": [
+    "main#main > div.stage-bottom \"Wonder West · Year-End Party 2026 KPMG Đ\""
+   ]
+  },
+  {
+   "check": "copy-headline",
+   "where": "main#main > section.show-content > div.show-heading > h1 \"Lucky Draw 2026\"",
+   "msg": "\"Lucky Draw 2026\" does not name what is sold (quay so may man, quay, may, man, from flags); only the line under it does",
+   "fix": "put the category noun in the h1 (and who it is for, or where), in 2 to 8 words",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headline"
+   ],
+   "wheres": [
+    "main#main > section.show-content > div.show-heading > h1 \"Lucky Draw 2026\""
+   ]
+  },
+  {
+   "check": "stagger",
+   "where": "main#main > section.show-content > div.show-heading > h1 \"Lucky Draw 2026\"",
+   "msg": "the 2 lines of this heading start at 432, 937px: a headline broken across columns, read in a zigzag",
+   "fix": "start every row of the list on one left edge",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "stagger"
+   ],
+   "wheres": [
+    "main#main > section.show-content > div.show-heading > h1 \"Lucky Draw 2026\""
+   ]
+  },
+  {
+   "check": "centre-axis",
+   "where": "section.show-content > div.result-space > div.show-prompt > span.prompt-star:nth-of-type(1) \"✦\"",
+   "msg": "centred text 162px left of the middle of its page (558px against 720px)",
+   "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "centre-axis"
+   ],
+   "wheres": [
+    "section.show-content > div.result-space > div.show-prompt > span.prompt-star:nth-of-type(1) \"✦\""
+   ]
+  },
+  {
+   "check": "centre-axis",
+   "where": "section.show-content > div.result-space > div.show-prompt > span.prompt-star:nth-of-type(2) \"✦\"",
+   "msg": "centred text 162px right of the middle of its page (882px against 720px)",
+   "fix": "centre the block on its container (margin-inline: auto), or set it on the left grid",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "centre-axis"
+   ],
+   "wheres": [
+    "section.show-content > div.result-space > div.show-prompt > span.prompt-star:nth-of-type(2) \"✦\""
+   ]
+  },
+  {
+   "check": "motion-layer",
+   "where": "html[data-motion]",
+   "msg": "the page marks <html data-motion> but motion.css is not loaded: buttons, links, cards and photos answer nothing on hover",
+   "fix": "link assets/motion/motion.css after cards.css and keep data-motion on <html> (both, or neither)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "motion-layer"
+   ],
+   "wheres": [
+    "html[data-motion]"
+   ]
+  },
+  {
+   "check": "run-on",
+   "where": "main#main > section.show-content > div.show-heading:nth-of-type(1) > h1 \"Lucky Draw 2026\"",
+   "msg": "\"Lucky Draw | 2026\": the heading runs its first sentence into the grey second one with no stop",
+   "fix": "end the heading's first sentence with a full stop before its grey second one (\"Rooms and prices. Breakfast included.\")",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "run-on"
+   ],
+   "wheres": [
+    "main#main > section.show-content > div.show-heading:nth-of-type(1) > h1 \"Lucky Draw 2026\""
+   ]
+  },
+  {
+   "check": "moment-none",
+   "where": "(the page)",
+   "msg": "a software page (--type) deals no moment: every kind carries one, two on a long page (moments.md)",
+   "fix": "deal one (moments.mjs pick --page software) and mount it in its own section",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "moment-none"
+   ],
+   "wheres": [
+    "(the page)"
+   ]
+  },
+  {
+   "check": "hero-screen",
+   "where": "main#main > header.stage-header \"Year-End Party 2026Điều khiển\"",
+   "msg": "900px of the next section shows on the first screen (from 0px on a 900px screen): nothing below the hero shows at load (SR-1)",
+   "fix": "end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-screen"
+   ],
+   "wheres": [
+    "main#main > header.stage-header \"Year-End Party 2026Điều khiển\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "main#main > div.stage-bottom \"Wonder West · Year-End Party 2026KPMG Đà\"",
+   "msg": "the section is 51px tall (0.1 screens), 849px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)",
+   "fix": "set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-height"
+   ],
+   "wheres": [
+    "main#main > div.stage-bottom \"Wonder West · Year-End Party 2026KPMG Đà\"",
+    "main#main > header.stage-header \"Year-End Party 2026Điều khiển\"",
+    "main#main > section.show-content \"KPMG Đà Nẵng · Wonder WestLucky Draw 202\""
+   ]
+  },
+  {
+   "check": "section-air",
+   "where": "main#main > div.stage-bottom \"Wonder West · Year-End Party 2026KPMG Đà\"",
+   "msg": "the content fills 35% of the section's height (18 of 51px): 55% or more (40% WARN) (SR-3)",
+   "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-air"
+   ],
+   "wheres": [
+    "main#main > div.stage-bottom \"Wonder West · Year-End Party 2026KPMG Đà\""
+   ]
+  },
+  {
+   "check": "one-section",
+   "where": "main#main > section.show-content > div.show-heading > h1 \"Lucky Draw 2026\"",
+   "msg": "the screen at scroll 0px (stride 0) shows 709px of section 3 and the heading of section 3 whole and the content of 2 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)",
+   "fix": "make each section exactly one screen or two, so a screen shows one section and no neighbour peeks",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-section"
+   ],
+   "wheres": [
+    "main#main > section.show-content > div.show-heading > h1 \"Lucky Draw 2026\"",
+    "main#main > div.stage-background",
+    "main#main > header.stage-header \"Year-End Party 2026Điều khiển\"",
+    "main#main > div.stage-bottom \"Wonder West · Year-End Party 2026KPMG Đà\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main > section.show-content \"KPMG Đà Nẵng · Wonder WestLucky Draw 202\"",
+   "msg": "the content of section 3 runs 305px from the left and 305px from the right (read from its outermost blocks: no .wrap): the page's container starts at 58px; the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main > section.show-content \"KPMG Đà Nẵng · Wonder WestLucky Draw 202\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main > header.stage-header \"Year-End Party 2026Điều khiển\"",
+   "msg": "the content of section 2 runs 58px from the left and 58px from the right (read from its outermost blocks: no .wrap): the margin is 64-120px at 1440px (one container, equal margins, 2px either way) (and 1 more like it: \"Wonder West · Year-End P\") (SR-6)",
+   "fix": "use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main > header.stage-header \"Year-End Party 2026Điều khiển\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div#root \"Year-End Party 2026Điều khiểnKPMG Đà Nẵn\"",
+   "msg": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div#root \"Year-End Party 2026Điều khiểnKPMG Đà Nẵn\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main > div.stage-background",
+   "msg": "the section needs exactly one in-flow child .wrap (it has 0 in-flow children, 0 .wrap) (and 3 more like it: \"Year-End Party 2026Điều \", \"KPMG Đà Nẵng · Wonder We\", \"Wonder West · Year-End P\") (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main > div.stage-background"
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main > section.show-content > div.show-heading > p.show-subtitle \"Quay số may mắn\"",
+   "msg": "1 text block starts on a left line at x 377, 320px from the container's left: text starts on the container's left, or on one split line (x 620, 732, 844) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main > section.show-content > div.show-heading > p.show-subtitle \"Quay số may mắn\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "section.show-content > div.result-space > div.show-prompt > span.prompt-star:nth-of-type(1) \"✦\"",
+   "msg": "1 text block starts on a left line at x 303, 245px from the container's left: text starts on the container's left, or on one split line (x 620, 732, 844) (and 3 more like it: x 289, x 184, \"Lucky Draw 2026\") (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "section.show-content > div.result-space > div.show-prompt > span.prompt-star:nth-of-type(1) \"✦\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main > section.show-content > div.show-heading > p.show-kicker \"KPMG Đà Nẵng · Wonder West\"",
+   "msg": "\"KPMG Đà Nẵng · Wonder West\" is set centred across 577px, over half the 830px container: text that wide is set left (SR-6)",
+   "fix": "set the text left (text-align: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main > section.show-content > div.show-heading > p.show-kicker \"KPMG Đà Nẵng · Wonder West\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "main#main > section.show-content > div.show-heading > h1 \"Lucky Draw 2026\"",
+   "msg": "\"Lucky Draw 2026\" is set centred across 577px, over half the 830px container: text that wide is set left (and 1 more like it: \"Quay số may mắn\") (SR-6)",
+   "fix": "set the text left (text-align: start)",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "main#main > section.show-content > div.show-heading > h1 \"Lucky Draw 2026\""
+   ]
+  },
+  {
+   "check": "hero-fill",
+   "where": "main#main > header.stage-header \"Year-End Party 2026\"",
+   "msg": "the next section shows on the first screen: it starts at 17px on a 844px screen (the hero ends at 844px)",
+   "fix": "let the hero fill the first screen alone (min-height: 100svh, less above it): nothing of the next section on load",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "hero-fill"
+   ],
+   "wheres": [
+    "main#main > header.stage-header \"Year-End Party 2026\""
+   ]
+  },
+  {
+   "check": "contrast",
+   "where": "main#main > section.show-content > div.result-space > div.show-prompt \"✦ Nạp danh sách vé để bắt đầu ✦\"",
+   "msg": "body text over a picture reads at 3.2:1 at its worst tenth (needs 4.5:1)",
+   "fix": "put the text on a calm part of the picture, or on a solid panel",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "contrast"
+   ],
+   "wheres": [
+    "main#main > section.show-content > div.result-space > div.show-prompt \"✦ Nạp danh sách vé để bắt đầu ✦\""
+   ]
+  },
+  {
+   "check": "container",
+   "where": "page",
+   "msg": "no .wrap",
+   "fix": "put the content in one .wrap",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "container"
+   ],
+   "wheres": [
+    "page"
+   ]
+  }
+ ],
+ "waived": [],
+ "warnCount": 12,
+ "at": "2026-12-05T08:42:02.130Z"
+}

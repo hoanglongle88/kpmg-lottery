@@ -1,0 +1,11 @@
+{
+ "page": "dist/index.html",
+ "url": null,
+ "root": "dist",
+ "kind": "software",
+ "category": "quay số may mắn",
+ "primary": "Bắt đầu quay số",
+ "rounds": 3,
+ "start": "2026-12-05T08:40:45.237Z",
+ "by": "gate.mjs --start"
+}
