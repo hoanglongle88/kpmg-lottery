@@ -16,7 +16,7 @@ export function JackpotStars() {
 
       const fire = confetti.create(canvasRef.current, {
         resize: true,
-        disableForReducedMotion: true,
+        disableForReducedMotion: false,
       });
       const sparkle = confetti.shapeFromPath(
         "M50 0 L57 43 L100 50 L57 57 L50 100 L43 57 L0 50 L43 43 Z",

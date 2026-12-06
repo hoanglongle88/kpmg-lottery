@@ -12,7 +12,7 @@
 @media(max-height:740px) and (min-width:700px){.stage-header{padding-top:17px;padding-bottom:9px}.show-heading{margin-bottom:15px}.show-heading h1{font-size:clamp(45px,5vw,70px)}.show-reel{height:clamp(95px,13vw,150px)}.show-digit{font-size:clamp(67px,9vw,115px)}.result-space{min-height:112px}.show-winner{padding:8px 18px}.stage-bottom{padding-bottom:13px}}
 @media(max-width:700px){.stage-background{background-position:center center}.stage-background::after{background:linear-gradient(180deg,#060b3a8c,transparent 34%,transparent 65%,#060b3a75)}.stage-header{padding:17px 18px}.brand-wrap{gap:9px}.brand-wrap img{width:92px;padding:7px 9px}.brand-wrap>span{font-size:10px;max-width:100px;line-height:1.2}.stage-header-actions{gap:6px}.header-action{height:40px;min-height:40px;padding:0 10px}.header-action--controls{min-width:44px;width:44px;padding:0}.header-action--controls span{display:none}.show-content{padding:5px 15px 16px;justify-content:center}.show-heading{margin-bottom:26px}.show-kicker{font-size:11px;letter-spacing:.12em}.show-heading h1{font-size:clamp(43px,9vw,64px)}.show-subtitle{font-size:16px}.show-reels{gap:7px}.show-reel{height:clamp(94px,25vw,132px);border-radius:6px}.show-digit{font-size:clamp(62px,17vw,90px)}.result-space{min-height:140px}.show-winner strong{font-size:clamp(28px,7vw,42px)}.stage-bottom{padding:0 17px 18px;font-size:10px}.stage-bottom span:first-child{max-width:190px}.controls-panel{width:min(440px,100%)}.panel-header{padding:22px 22px 17px}.panel-scroll{padding:20px 22px 26px}}
 @media(max-width:380px){.brand-wrap>span{display:none}.show-heading h1{font-size:42px}.show-reel{height:90px}.show-digit{font-size:59px}.show-prompt{font-size:12px;gap:8px}.prompt-star{font-size:12px}.stage-bottom span:first-child{display:none}.stage-bottom{justify-content:center}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){.stage-app:not([data-motion-mode="on"]),.stage-app:not([data-motion-mode="on"]) *,.stage-app:not([data-motion-mode="on"]) *::before,.stage-app:not([data-motion-mode="on"]) *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 /* Give the winning moment its own breathing room on the stage. */
 .audio-source{display:none}
@@ -157,6 +157,8 @@
 .appearance-button-preview-label{color:#7886a8;font-size:11px;font-weight:700}
 .appearance-button-preview{display:grid;place-items:center;min-height:88px;padding:12px;border-radius:7px;background:#111b58 url('/desert-stage.png') center/cover no-repeat}
 .appearance-button-preview>span{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:8px 16px;border:2px solid #fff6df;border-radius:7px;font-weight:800;text-align:center;overflow-wrap:anywhere}
+.appearance-motion-card{padding:14px;border:1px solid #dce2f1;border-radius:9px;background:#fff}
+.appearance-motion-card p{margin:10px 0 0;color:#7180a5;font-size:11px;line-height:1.5}
 
 /* Let the winner line use the stage width; the measured title keeps a single line. */
 .result-space{width:min(1520px,calc(100vw - 32px));max-width:none}

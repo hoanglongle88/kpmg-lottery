@@ -240,7 +240,7 @@ async function downloadTemplate() {
 }
 
 function App() {
-  const reduceMotion = useReducedMotion();
+  const systemReduceMotion = useReducedMotion();
   const inputRef = useRef<HTMLInputElement>(null);
   const musicInputRef = useRef<HTMLInputElement>(null);
   const backgroundInputRef = useRef<HTMLInputElement>(null);
@@ -302,6 +302,8 @@ function App() {
     [entrants, winners],
   );
   const currentAudit = auditSessions[auditSessions.length - 1];
+  const reduceMotion = appearance.motionMode === "off" ||
+    (appearance.motionMode === "system" && Boolean(systemReduceMotion));
   const jackpotActive = Boolean(winner && celebrateTicket === winner.ticket && !reduceMotion);
   const spinButtonState: SpinButtonState = rolling
     ? "rolling"
@@ -712,7 +714,7 @@ function App() {
   };
 
   return (
-    <main className="stage-app" id="main" style={stageStyle}>
+    <main className="stage-app" id="main" style={stageStyle} data-motion-mode={appearance.motionMode}>
       <audio
         ref={audioRef}
         className="audio-source"
@@ -1167,6 +1169,33 @@ function App() {
                       </Button>
                     </div>
                     {systemError && <p className="panel-music-error" role="alert">{systemError}</p>}
+
+                    <div className="panel-section-title appearance-section-title">
+                      <h3>Hiệu ứng trình chiếu</h3>
+                    </div>
+                    <div className="appearance-motion-card">
+                      <label className="appearance-field">
+                        <span>Chế độ chuyển động</span>
+                        <select
+                          value={appearance.motionMode}
+                          onChange={(event) => updateAppearance("motionMode", event.target.value as Appearance["motionMode"])}
+                          disabled={rolling}
+                        >
+                          <option value="system">Theo cài đặt thiết bị</option>
+                          <option value="on">Luôn bật hiệu ứng</option>
+                          <option value="off">Tắt hiệu ứng</option>
+                        </select>
+                      </label>
+                      <p>
+                        {appearance.motionMode === "system" && systemReduceMotion
+                          ? "Thiết bị đang bật Giảm chuyển động. Chọn “Luôn bật hiệu ứng” để quay cuộn, sao và pháo hoa xuất hiện."
+                          : appearance.motionMode === "on"
+                            ? "Hiệu ứng quay, sao và pháo hoa sẽ chạy cả khi thiết bị bật Giảm chuyển động."
+                            : appearance.motionMode === "off"
+                              ? "Số trúng sẽ hiện trực tiếp, không chạy hiệu ứng."
+                              : "Hiệu ứng sẽ chạy theo cài đặt chuyển động của thiết bị."}
+                      </p>
+                    </div>
 
                     <div className="panel-section-title panel-section-title--music">
                       <h3>Nhạc nền</h3>

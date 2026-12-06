@@ -1,4 +1,5 @@
 export type StageFont = "classic" | "modern" | "mono" | "beVietnam" | "montserrat" | "playfair" | "lora";
+export type MotionMode = "system" | "on" | "off";
 export type SpinButtonState = "empty" | "ready" | "rolling" | "again" | "exhausted";
 export type SpinButtonAppearance = { label: string; background: string; text: string };
 
@@ -29,6 +30,7 @@ export type Appearance = {
   winnerLine: string;
   headingFont: StageFont;
   bodyFont: StageFont;
+  motionMode: MotionMode;
   headingSize: number;
   supportSize: number;
   digitSize: number;
@@ -49,6 +51,7 @@ export const defaultAppearance: Appearance = {
   winnerLine: "Congratulation",
   headingFont: "classic",
   bodyFont: "modern",
+  motionMode: "system",
   headingSize: 100,
   supportSize: 100,
   digitSize: 100,
@@ -103,6 +106,9 @@ export function loadAppearance(): Appearance {
     for (const key of ["headingFont", "bodyFont"] as const) {
       const font = record[key];
       if (fontOptions.some((option) => option.value === font)) result[key] = font as StageFont;
+    }
+    if (record.motionMode === "system" || record.motionMode === "on" || record.motionMode === "off") {
+      result.motionMode = record.motionMode;
     }
     for (const [key, min, max] of [
       ["headingSize", 70, 150],
