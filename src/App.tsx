@@ -12,6 +12,7 @@ import {
   Pause,
   Palette,
   Play,
+  Printer,
   RotateCcw,
   Settings2,
   Sparkles,
@@ -23,6 +24,8 @@ import { Button } from "./components/ui/button";
 import { Fireworks } from "./components/Fireworks";
 import { JackpotStars } from "./components/JackpotStars";
 import { FittedWinnerTitle } from "./components/FittedWinnerTitle";
+import { PrintTicketsPanel } from "./components/PrintTicketsPanel";
+import { PrintBoardPanel } from "./components/PrintBoardPanel";
 import { secureRandomIndex, sha256Hex } from "./lib/draw";
 import {
   type Appearance,
@@ -38,11 +41,12 @@ import {
   stageFonts,
 } from "./lib/appearance";
 import { type ImportedAppearance, createAppearanceBundle, readAppearanceBundle } from "./lib/appearanceBundle";
+import { parseTicketRows, type TicketRow } from "./lib/ticketData";
 
 type Entrant = { id: string; ticket: string; sourceRow: number };
 type Winner = Entrant & { wonAt: string };
 type ReelRun = { id: number; digits: number[]; target: number; duration: number };
-type PanelPage = "draw" | "history" | "appearance" | "system";
+type PanelPage = "draw" | "history" | "print" | "appearance" | "system";
 const appearanceTextFields = [
   { key: "brandLine", label: "Dòng cạnh logo", maxLength: 60 },
   { key: "kicker", label: "Dòng trên tiêu đề", maxLength: 90 },
@@ -146,92 +150,6 @@ function loadAuditSessions(): AuditSession[] {
   }
 }
 
-function normalizeHeader(value: unknown) {
-  return String(value ?? "")
-    .trim()
-    .toLocaleLowerCase("vi")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/đ/g, "d")
-    .replace(/[^a-z0-9]/g, "");
-}
-
-function normalizeTicket(value: unknown) {
-  if (
-    typeof value === "number" &&
-    Number.isInteger(value) &&
-    value >= 0 &&
-    value <= 9999
-  )
-    return String(value).padStart(4, "0");
-  const raw = String(value ?? "").trim();
-  if (/^\d{1,4}$/.test(raw)) return raw.padStart(4, "0");
-  return raw;
-}
-
-function parseRows(rows: unknown[][]): {
-  entrants: Entrant[];
-  errors: string[];
-} {
-  const errors: string[] = [];
-  if (!rows.length)
-    return { entrants: [], errors: ["File Excel chưa có dữ liệu."] };
-  const headers = rows[0].map(normalizeHeader);
-  const indexOf = (keys: string[]) =>
-    headers.findIndex((header) => keys.includes(header));
-  const ticketIndex = indexOf([
-    "sove",
-    "masove",
-    "ticket",
-    "ticketnumber",
-    "sothe",
-  ]);
-  const orderIndex = indexOf(["stt", "no", "number", "order"]);
-  if (orderIndex < 0 || ticketIndex < 0)
-    return {
-      entrants: [],
-      errors: [
-        "Không tìm thấy cột STT hoặc Số vé. Dùng các tiêu đề: STT, Số vé.",
-      ],
-    };
-
-  const entrants: Entrant[] = [];
-  const ticketRows = new Map<string, number>();
-  const orderRows = new Map<string, number>();
-  rows.slice(1).forEach((row, offset) => {
-    const sourceRow = offset + 2;
-    const id = String(row[orderIndex] ?? "").trim();
-    const ticket = normalizeTicket(row[ticketIndex]);
-    if (!id && !ticket) return;
-    if (!id) {
-      errors.push(`Dòng ${sourceRow}: thiếu STT.`);
-      return;
-    }
-    if (!/^\d{4}$/.test(ticket)) {
-      errors.push(
-        `Dòng ${sourceRow}: số vé “${ticket || "trống"}” phải gồm 4 chữ số.`,
-      );
-      return;
-    }
-    if (ticketRows.has(ticket)) {
-      errors.push(
-        `Dòng ${sourceRow}: số vé ${ticket} bị trùng với dòng ${ticketRows.get(ticket)}.`,
-      );
-      return;
-    }
-    if (orderRows.has(id)) {
-      errors.push(`Dòng ${sourceRow}: STT ${id} bị trùng với dòng ${orderRows.get(id)}.`);
-      return;
-    }
-    ticketRows.set(ticket, sourceRow);
-    orderRows.set(id, sourceRow);
-    entrants.push({ id, ticket, sourceRow });
-  });
-  if (!entrants.length && !errors.length)
-    errors.push("Không tìm thấy số vé hợp lệ trong file.");
-  return { entrants, errors };
-}
-
 async function downloadTemplate() {
   const XLSX = await import("xlsx");
   const sheet = XLSX.utils.aoa_to_sheet([["STT", "Số vé"]]);
@@ -278,6 +196,10 @@ function App() {
   const [dragging, setDragging] = useState(false);
   const [controlsOpen, setControlsOpen] = useState(false);
   const [activePanel, setActivePanel] = useState<PanelPage>("draw");
+  const [printMode, setPrintMode] = useState<"tickets" | "board">("tickets");
+  const [printRows, setPrintRows] = useState<TicketRow[]>([]);
+  const [printFileName, setPrintFileName] = useState("");
+  const [printErrors, setPrintErrors] = useState<string[]>([]);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [systemError, setSystemError] = useState("");
   const [musicUrl, setMusicUrl] = useState<string | null>(null);
@@ -650,7 +572,7 @@ function App() {
         raw: false,
         defval: "",
       });
-      const parsed = parseRows(rows);
+      const parsed = parseTicketRows(rows);
       setErrors(parsed.errors);
       if (parsed.entrants.length && !parsed.errors.length) {
         const fileSha256 = await sha256Hex(bytes);
@@ -1006,6 +928,8 @@ function App() {
                       ? "Quản lý lượt quay"
                       : activePanel === "history"
                         ? "Lịch sử trúng thưởng"
+                        : activePanel === "print"
+                          ? "In vé và phôi bảng"
                         : activePanel === "appearance"
                           ? "Chỉnh sửa giao diện"
                         : "Thiết lập hệ thống"}
@@ -1041,6 +965,15 @@ function App() {
                   {winners.length > 0 && (
                     <span className="panel-tab-count">{winners.length}</span>
                   )}
+                </button>
+                <button
+                  type="button"
+                  className={`panel-tab ${activePanel === "print" ? "is-active" : ""}`}
+                  aria-pressed={activePanel === "print"}
+                  onClick={() => setActivePanel("print")}
+                >
+                  <Printer size={18} />
+                  In ấn
                 </button>
                 <button
                   type="button"
@@ -1222,6 +1155,24 @@ function App() {
                       </p>
                     )}
                   </section>
+                )}
+                {activePanel === "print" && (
+                  <>
+                    <nav className="print-mode-tabs" aria-label="Loại bản in">
+                      <button type="button" className={printMode === "tickets" ? "is-active" : ""} aria-pressed={printMode === "tickets"} onClick={() => setPrintMode("tickets")}>In vé</button>
+                      <button type="button" className={printMode === "board" ? "is-active" : ""} aria-pressed={printMode === "board"} onClick={() => setPrintMode("board")}>In phôi bảng</button>
+                    </nav>
+                    {printMode === "tickets" ? (
+                      <PrintTicketsPanel
+                        rows={printRows}
+                        setRows={setPrintRows}
+                        fileName={printFileName}
+                        setFileName={setPrintFileName}
+                        errors={printErrors}
+                        setErrors={setPrintErrors}
+                      />
+                    ) : <PrintBoardPanel />}
+                  </>
                 )}
                 {activePanel === "appearance" && (
                   <section className="panel-page panel-page--appearance" aria-label="Chỉnh sửa giao diện sân khấu">

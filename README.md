@@ -37,3 +37,7 @@ Trong bảng điều khiển MC, mục **Nhạc nền** cho phép chọn file â
 - **Quay số:** nạp Excel, tải file mẫu và xem số vé đã nạp/còn lại.
 - **Lịch sử:** xem số vé trúng và đặt lại lịch sử quay.
 - **Hệ thống:** bật toàn màn hình, quản lý nhạc nền và xóa dữ liệu phiên quay.
+- **In vé:** nạp Excel có cột `STT`, `Số vé` riêng với phiên quay, xem trước và đối chiếu danh sách, rồi mở bản in A4 ngang. Mỗi trang có tối đa 6 vé kích thước thật **13 × 5,5 cm**. Trong trang in, chọn **In / Lưu PDF**, tỷ lệ **100%** và tắt đầu trang/chân trang của trình duyệt. Vé nằm trên nền trong suốt, không có nền navy của ảnh mẫu.
+- **In phôi bảng:** trong mục **In ấn**, chọn **In phôi bảng** để tải PDF một trang khổ thành phẩm **1200 × 2000 mm** từ `Phôi bảng.jpg`. PDF nhúng nguyên JPEG, không nén lại và không thêm viền/bleed. Ảnh nguồn 1536 × 2560 px đạt khoảng 32,5 dpi tại khổ này; cần file thiết kế gốc độ phân giải cao nếu xưởng yêu cầu bản in sắc nét hơn.
+
+Artwork in vé ở `public/ticket-blank.png` được làm sạch từ `Phôi vé.PNG`: bỏ nền ngoài và chừa vùng số để chèn số vé dạng chữ sắc nét. Vùng ảnh hữu dụng khi in ở kích thước thật đạt trên **330 dpi**. Bản in dùng RGB và không có bleed/đường bế riêng; nếu gửi xưởng in offset hoặc cần bế theo khuôn, nên đối chiếu mẫu giấy và yêu cầu bleed/CMYK của xưởng trước khi sản xuất hàng loạt.
