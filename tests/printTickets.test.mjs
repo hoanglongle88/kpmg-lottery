@@ -4,7 +4,9 @@ import { buildPrintHtml, renderTicketSvg } from "../src/lib/printTickets.ts";
 
 test("ticket numbers are four vector glyphs without font text", () => {
   const svg = renderTicketSvg("2001", "/ticket-blank.png");
-  assert.equal((svg.match(/<path /g) ?? []).length, 4);
+  const number = svg.match(/<g class="ticket-number"[^>]*>(.*?)<\/g>/s)?.[1] ?? "";
+  assert.equal((number.match(/<path /g) ?? []).length, 4);
+  assert.match(svg, /class="ticket-event-title"/);
   assert.doesNotMatch(svg, /<text\b|font-family/);
   assert.match(svg, /aria-label="Vé số 2001"/);
   assert.throws(() => renderTicketSvg("12345", "/ticket-blank.png"));
