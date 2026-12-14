@@ -8,26 +8,30 @@ export const TICKET_HEIGHT_MM = TICKET_WIDTH_MM * 742.5 / 1755;
 
 function outlinedText(
   value: string,
-  glyphs: Record<string, { path: string; advance: number }>,
+  glyphs: Record<string, { path: string; advance: number; minX: number; maxX: number }>,
   x: number,
   baseline: number,
   scaleX: number,
   scaleY: number,
   className: string,
 ): string {
-  const width = [...value].reduce((sum, character) => sum + (character === " " ? 340 : glyphs[character].advance), 0);
   let offset = 0;
+  let minX = Infinity;
+  let maxX = -Infinity;
   const paths = [...value].map((character) => {
     if (character === " ") {
       offset += 340;
       return "";
     }
     const glyph = glyphs[character];
+    minX = Math.min(minX, offset + glyph.minX);
+    maxX = Math.max(maxX, offset + glyph.maxX);
     const path = `<path transform="translate(${offset} 0)" d="${glyph.path}" />`;
     offset += glyph.advance;
     return path;
   }).join("");
-  return `<g class="${className}" fill="#102449" transform="translate(${(x - width * scaleX / 2).toFixed(2)} ${baseline}) scale(${scaleX} ${-scaleY})">${paths}</g>`;
+  // Center the visible outlines; glyph advances include uneven side bearings.
+  return `<g class="${className}" fill="#102449" transform="translate(${(x - (minX + maxX) * scaleX / 2).toFixed(2)} ${baseline}) scale(${scaleX} ${-scaleY})">${paths}</g>`;
 }
 
 function renderNumberPaths(number: string): string {

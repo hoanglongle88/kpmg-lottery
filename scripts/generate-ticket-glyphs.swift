@@ -38,7 +38,7 @@ func svgPath(_ path: CGPath) -> String {
     return commands.joined(separator: " ")
 }
 
-func glyph(_ character: Character, font: CTFont) -> (path: String, advance: CGFloat) {
+func glyph(_ character: Character, font: CTFont) -> (path: String, advance: CGFloat, minX: CGFloat, maxX: CGFloat) {
     var code = UniChar(character.asciiValue!)
     var glyph = CGGlyph()
     guard CTFontGetGlyphsForCharacters(font, &code, &glyph, 1),
@@ -47,7 +47,8 @@ func glyph(_ character: Character, font: CTFont) -> (path: String, advance: CGFl
     }
     var advance = CGSize.zero
     CTFontGetAdvancesForGlyphs(font, .horizontal, &glyph, &advance, 1)
-    return (svgPath(path), advance.width)
+    let bounds = path.boundingBoxOfPath
+    return (svgPath(path), advance.width, bounds.minX, bounds.maxX)
 }
 
 let numberFont = loadFont("LibreBaskerville-Bold.ttf")
@@ -58,7 +59,7 @@ func jsString(_ value: String) -> String {
         .dropFirst().dropLast().description
 }
 
-let numberEntries = numberGlyphs.map { "  { path: \(jsString($0.path)), advance: \(fmt($0.advance)) }," }.joined(separator: "\n")
+let numberEntries = numberGlyphs.map { "  { path: \(jsString($0.path)), advance: \(fmt($0.advance)), minX: \(fmt($0.minX)), maxX: \(fmt($0.maxX)) }," }.joined(separator: "\n")
 let source = """
 // Generated from OFL-licensed Libre Baskerville Bold.
 // See src/assets/ticket-fonts/*-OFL.txt and scripts/generate-ticket-glyphs.swift.
