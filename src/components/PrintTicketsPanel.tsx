@@ -89,7 +89,7 @@ export function PrintTicketsPanel({ rows, setRows, fileName, setFileName, errors
         {errors.slice(0, 8).map((error) => <p key={error}>{error}</p>)}
         {errors.length > 8 && <p>...và {errors.length - 8} lỗi khác.</p>}
       </div>}
-      <div className="print-preview-title"><strong>Xem trước vé</strong><span>15 × 5,5 cm · nền ngoài trong suốt</span></div>
+      <div className="print-preview-title"><strong>Xem trước vé</strong><span>15 × 6,35 cm · giữ đúng tỷ lệ hình</span></div>
       <div className="print-ticket-preview" dangerouslySetInnerHTML={{ __html: renderTicketSvg(preview, PRINT_TICKET_IMAGE) }} />
       {rows.length > 0 && <>
         <div className="print-list-heading"><strong>{rows.length} vé hợp lệ</strong><span>{Math.ceil(rows.length / TICKETS_PER_A4_PAGE)} trang A4 dọc, 4 vé/trang</span></div>

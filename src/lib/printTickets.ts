@@ -3,6 +3,8 @@ import { numberGlyphs } from "./ticketGlyphs.ts";
 
 export const PRINT_TICKET_IMAGE = "/ticket-blank.png";
 export const TICKETS_PER_A4_PAGE = 4;
+export const TICKET_WIDTH_MM = 150;
+export const TICKET_HEIGHT_MM = TICKET_WIDTH_MM * 742.5 / 1755;
 
 function outlinedText(
   value: string,
@@ -35,7 +37,7 @@ function renderNumberPaths(number: string): string {
 
 export function renderTicketSvg(number: string, imageUrl: string): string {
   if (!/^\d{4}$/.test(number)) throw new Error("Số vé in phải gồm 4 chữ số.");
-  return `<svg class="ticket-art" xmlns="http://www.w3.org/2000/svg" viewBox="85 43 1755 742.5" preserveAspectRatio="none" role="img" aria-label="Vé số ${number}">
+  return `<svg class="ticket-art" xmlns="http://www.w3.org/2000/svg" viewBox="85 43 1755 742.5" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Vé số ${number}">
     <image href="${imageUrl}" x="0" y="0" width="1927" height="816" />
     ${renderNumberPaths(number)}
   </svg>`;
@@ -60,9 +62,9 @@ export function buildPrintHtml(rows: TicketRow[], imageUrl: string): string {
       .toolbar span { font-size: 13px; }
       .toolbar button { border: 0; border-radius: 5px; padding: 9px 16px; background: #f5c66d; color: #10266d; font-weight: 700; cursor: pointer; }
       .toolbar button:disabled { opacity: .55; cursor: wait; }
-      .sheet { width: 210mm; height: 297mm; padding: 26.5mm 30mm; margin: 20px auto; background: white; display: grid; grid-template-columns: 150mm; grid-template-rows: repeat(4, 55mm); row-gap: 8mm; box-shadow: 0 12px 28px #0817412a; }
-      .ticket { width: 150mm; height: 55mm; overflow: hidden; break-inside: avoid; }
-      .ticket-art { display: block; width: 150mm; height: 55mm; }
+      .sheet { width: 210mm; height: 297mm; padding: 12mm 30mm; margin: 20px auto; background: white; display: grid; grid-template-columns: ${TICKET_WIDTH_MM}mm; grid-template-rows: repeat(4, ${TICKET_HEIGHT_MM}mm); row-gap: 6mm; box-shadow: 0 12px 28px #0817412a; }
+      .ticket { width: ${TICKET_WIDTH_MM}mm; height: ${TICKET_HEIGHT_MM}mm; overflow: hidden; break-inside: avoid; }
+      .ticket-art { display: block; width: ${TICKET_WIDTH_MM}mm; height: ${TICKET_HEIGHT_MM}mm; }
       @page { size: A4 portrait; margin: 0; }
       @media print {
         html, body { background: white; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
