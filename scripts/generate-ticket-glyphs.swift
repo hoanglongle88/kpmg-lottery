@@ -50,11 +50,8 @@ func glyph(_ character: Character, font: CTFont) -> (path: String, advance: CGFl
     return (svgPath(path), advance.width)
 }
 
-let numberFont = loadFont("AlfaSlabOne-Regular.ttf")
-let titleFont = loadFont("LibreBaskerville-Bold.ttf")
+let numberFont = loadFont("LibreBaskerville-Bold.ttf")
 let numberGlyphs = (0...9).map { glyph(Character(String($0)), font: numberFont) }
-let titleCharacters = Array(Set("YEAR END PARTY 2026".filter { $0 != " " })).sorted()
-let titleGlyphs = titleCharacters.map { ($0, glyph($0, font: titleFont)) }
 
 func jsString(_ value: String) -> String {
     String(data: try! JSONSerialization.data(withJSONObject: [value], options: [.fragmentsAllowed]), encoding: .utf8)!
@@ -62,17 +59,12 @@ func jsString(_ value: String) -> String {
 }
 
 let numberEntries = numberGlyphs.map { "  { path: \(jsString($0.path)), advance: \(fmt($0.advance)) }," }.joined(separator: "\n")
-let titleEntries = titleGlyphs.map { "  \(jsString(String($0.0))): { path: \(jsString($0.1.path)), advance: \(fmt($0.1.advance)) }," }.joined(separator: "\n")
 let source = """
-// Generated from OFL-licensed Alfa Slab One and Libre Baskerville Bold.
+// Generated from OFL-licensed Libre Baskerville Bold.
 // See src/assets/ticket-fonts/*-OFL.txt and scripts/generate-ticket-glyphs.swift.
 export const numberGlyphs = [
 \(numberEntries)
 ] as const;
-
-export const titleGlyphs: Record<string, { path: string; advance: number }> = {
-\(titleEntries)
-};
 """
 try source.write(to: outputURL, atomically: true, encoding: .utf8)
 print("Generated \(outputURL.path)")

@@ -1,5 +1,5 @@
 import type { TicketRow } from "./ticketData";
-import { numberGlyphs, titleGlyphs } from "./ticketGlyphs.ts";
+import { numberGlyphs } from "./ticketGlyphs.ts";
 
 export const PRINT_TICKET_IMAGE = "/ticket-blank.png";
 export const TICKETS_PER_A4_PAGE = 4;
@@ -33,19 +33,10 @@ function renderNumberPaths(number: string): string {
   return outlinedText(number, glyphs, 845, 694, 0.165, 0.175, "ticket-number");
 }
 
-function renderEventTitle(): string {
-  return outlinedText("YEAR END PARTY 2026", titleGlyphs, 838, 421, 0.036, 0.047, "ticket-event-title");
-}
-
 export function renderTicketSvg(number: string, imageUrl: string): string {
   if (!/^\d{4}$/.test(number)) throw new Error("Số vé in phải gồm 4 chữ số.");
   return `<svg class="ticket-art" xmlns="http://www.w3.org/2000/svg" viewBox="85 43 1755 742.5" preserveAspectRatio="none" role="img" aria-label="Vé số ${number}">
-    <defs>
-      <clipPath id="year-cover-${number}"><rect x="585" y="373" width="485" height="62" /></clipPath>
-    </defs>
     <image href="${imageUrl}" x="0" y="0" width="1927" height="816" />
-    <image href="${imageUrl}" x="-715" y="22" width="1927" height="816" clip-path="url(#year-cover-${number})" />
-    ${renderEventTitle()}
     ${renderNumberPaths(number)}
   </svg>`;
 }
