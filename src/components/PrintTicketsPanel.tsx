@@ -89,10 +89,10 @@ export function PrintTicketsPanel({ rows, setRows, fileName, setFileName, errors
         {errors.slice(0, 8).map((error) => <p key={error}>{error}</p>)}
         {errors.length > 8 && <p>...và {errors.length - 8} lỗi khác.</p>}
       </div>}
-      <div className="print-preview-title"><strong>Xem trước vé</strong><span>13 × 5,5 cm · nền ngoài trong suốt</span></div>
+      <div className="print-preview-title"><strong>Xem trước vé</strong><span>15 × 5,5 cm · nền ngoài trong suốt</span></div>
       <div className="print-ticket-preview" dangerouslySetInnerHTML={{ __html: renderTicketSvg(preview, PRINT_TICKET_IMAGE) }} />
       {rows.length > 0 && <>
-        <div className="print-list-heading"><strong>{rows.length} vé hợp lệ</strong><span>{Math.ceil(rows.length / TICKETS_PER_A4_PAGE)} trang A4 ngang, 6 vé/trang</span></div>
+        <div className="print-list-heading"><strong>{rows.length} vé hợp lệ</strong><span>{Math.ceil(rows.length / TICKETS_PER_A4_PAGE)} trang A4 dọc, 4 vé/trang</span></div>
         <div className="print-list" role="table" aria-label="Danh sách vé sẽ in">
           <div className="print-list-head" role="row"><span role="columnheader">STT</span><span role="columnheader">Số vé</span><span role="columnheader">Dòng Excel</span></div>
           {rows.map((row) => <div className="print-list-row" role="row" key={`${row.id}-${row.ticket}`}>
@@ -101,9 +101,9 @@ export function PrintTicketsPanel({ rows, setRows, fileName, setFileName, errors
         </div>
       </>}
       <Button variant="secondary" onClick={openPrintLayout} disabled={!rows.length || busy || errors.length > 0}>
-        <Printer size={17} /> Mở bản in A4
+        <Printer size={17} /> Mở bản in A4 dọc
       </Button>
-      <p className="panel-page-note">Bản in dùng artwork trên 330 dpi tại kích thước thật, chữ số được vẽ sắc nét. Trong hộp thoại in chọn tỷ lệ 100%; có thể in trực tiếp hoặc lưu PDF.</p>
+      <p className="panel-page-note">Bản in dùng artwork khoảng 300 dpi tại kích thước thật; số vé là nét vector nên không phụ thuộc font trên máy in. Trong hộp thoại in chọn tỷ lệ 100%; có thể in trực tiếp hoặc lưu PDF.</p>
     </section>
   );
 }
